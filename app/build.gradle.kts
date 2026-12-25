@@ -3,6 +3,7 @@ android {
     namespace = "com.crowbuilt.app"
     compileSdk = 35
     defaultConfig {
+        multiDexEnabled = true
         applicationId = "com.crowbuilt.app"
         minSdk = 26
         targetSdk = 35
