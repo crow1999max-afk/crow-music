@@ -29,6 +29,36 @@ object CrowDesign {
     val success = Color.rgb(155, 231, 196)
     const val spaceS = 8; const val spaceM = 16; const val spaceL = 24
     const val radius = 20f; const val touchMin = 48
+
+    fun card(active: Boolean = false): GradientDrawable =
+        GradientDrawable(
+            GradientDrawable.Orientation.TL_BR,
+            if (active) intArrayOf(accent, Color.rgb(150, 10, 45))
+            else intArrayOf(surface, surfaceHigh)).apply {
+            cornerRadius = radius
+            setStroke(2, if (active) gold else Color.rgb(90, 48, 62))
+        }
+
+    fun chip(active: Boolean = false): GradientDrawable =
+        GradientDrawable().apply {
+            setColor(if (active) accent else surfaceHigh)
+            cornerRadius = 999f
+            setStroke(2, if (active) gold else Color.rgb(90, 48, 62))
+        }
+
+    fun hero(): GradientDrawable =
+        GradientDrawable(
+            GradientDrawable.Orientation.TL_BR,
+            intArrayOf(surfaceHigh, surface))
+
+    fun input(): GradientDrawable = chip(false)
+
+    fun primary(): GradientDrawable = card(true)
+
+    fun rtl(view: View) {
+        view.layoutDirection = View.LAYOUT_DIRECTION_RTL
+    }
+
     // Real distinctive Arabic font: Cairo (OFL) via Google
     // Fonts downloadable provider; system Arabic until it
     // arrives / if the provider is unavailable. Never fake.
@@ -75,8 +105,6 @@ object CrowDesign {
                 val w = bounds.width().toFloat()
                 val h = bounds.height().toFloat()
                 val u = minOf(w, h) / 24f
-                fun pt(x: Float, y: Float) =
-                    android.graphics.PointF(x * u, y * u)
                 when (kind) {
                     "search" -> {
                         canvas.drawCircle(10.5f * u, 10.5f * u,
@@ -166,11 +194,12 @@ object CrowDesign {
                         p.moveTo(12f * u, 2f * u)
                         p.lineTo(14.5f * u, 9.5f * u)
                         p.lineTo(22f * u, 12f * u)
+                        canvas.drawPath(p, paint)
                     }
                 }
             }
-            override fun setAlpha(alpha: Int) {}
-            override fun setColorFilter(colorFilter: android.graphics.ColorFilter?) {}
+            override fun setAlpha(alpha: Int) { paint.alpha = alpha }
+            override fun setColorFilter(cf: android.graphics.ColorFilter?) { paint.colorFilter = cf }
             override fun getOpacity(): Int = android.graphics.PixelFormat.TRANSLUCENT
         }
     }
