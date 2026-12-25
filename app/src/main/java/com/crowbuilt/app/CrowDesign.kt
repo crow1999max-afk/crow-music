@@ -66,7 +66,7 @@ object CrowDesign {
                 "com.google.android.gms.fonts",
                 "com.google.android.gms",
                 "name=Cairo&weight=400&italic=0",
-                android.R.array.email_address_types)
+                "preloaded_fonts")
             FontsContractCompat.requestFont(context, request,
                 object : FontsContractCompat.FontRequestCallback() {
                     override fun onTypefaceRetrieved(
@@ -181,8 +181,8 @@ object CrowDesign {
                     }
                 }
             }
-            override fun setAlpha(alpha: Int) { paint.alpha = alpha }
-            override fun setColorFilter(cf: android.graphics.ColorFilter?) { paint.colorFilter = cf }
+            override fun setAlpha(alpha: Int) {}
+            override fun setColorFilter(colorFilter: android.graphics.ColorFilter?) {}
             override fun getOpacity(): Int = android.graphics.PixelFormat.TRANSLUCENT
         }
     }
