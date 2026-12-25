@@ -15,9 +15,6 @@ import android.view.View
 import androidx.core.provider.FontRequest
 import androidx.core.provider.FontsContractCompat
 
-/** نظام تصميم الغراب: هوية داكنة فخمة، RTL، Material 3 بروحه،
- *  خط عربي مميز (Cairo/Tajawal OFL يُدمج في res/font عند توفره،
- *  وإلا خط النظام العربي بوزن واضح). */
 object CrowDesign {
     val bg = Color.rgb(11, 5, 7)
     val surface = Color.rgb(28, 16, 22)
@@ -59,9 +56,6 @@ object CrowDesign {
         view.layoutDirection = View.LAYOUT_DIRECTION_RTL
     }
 
-    // Real distinctive Arabic font: Cairo (OFL) via Google
-    // Fonts downloadable provider; system Arabic until it
-    // arrives / if the provider is unavailable. Never fake.
     var arabicFont: Typeface =
         Typeface.create("sans-serif-medium", Typeface.NORMAL)
     var arabicFontBold: Typeface =
@@ -72,8 +66,7 @@ object CrowDesign {
                 "com.google.android.gms.fonts",
                 "com.google.android.gms",
                 "name=Cairo&weight=400&italic=0",
-                R.array
-                    .com_google_android_gms_fonts_certs)
+                android.R.array.email_address_types)
             FontsContractCompat.requestFont(context, request,
                 object : FontsContractCompat.FontRequestCallback() {
                     override fun onTypefaceRetrieved(
@@ -87,9 +80,7 @@ object CrowDesign {
                 }, Handler(Looper.getMainLooper()))
         } catch (e: Exception) { }
     }
-    /** Real drawn vector-style icons (never emoji, never a
-     *  blank box): image, search, home, heart, cart, chart,
-     *  history, star, settings, spark. */
+
     fun iconDrawable(kind: String, sizePx: Int = 56): Drawable {
         return object : Drawable() {
             private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
@@ -176,25 +167,17 @@ object CrowDesign {
                             if (i == 0) p.moveTo(x * u, y * u)
                             else p.lineTo(x * u, y * u) }
                         p.close(); canvas.drawPath(p, fill) }
-                    "image" -> {
-                        canvas.drawRoundRect(RectF(3f * u,
-                            5f * u, 21f * u, 19f * u),
-                            2f * u, 2f * u, paint)
-                        canvas.drawCircle(8.5f * u, 10f * u,
-                            1.8f * u, fill)
+                    "spark", "art", "ghost" -> {
                         val p = Path()
-                        p.moveTo(4f * u, 18f * u)
-                        p.lineTo(10f * u, 12f * u)
-                        p.lineTo(14f * u, 16f * u)
-                        p.lineTo(17f * u, 13f * u)
-                        p.lineTo(20f * u, 18f * u)
-                        canvas.drawPath(p, paint) }
-                    else -> {
-                        val p = Path()
-                        p.moveTo(12f * u, 2f * u)
-                        p.lineTo(14.5f * u, 9.5f * u)
-                        p.lineTo(22f * u, 12f * u)
-                        canvas.drawPath(p, paint)
+                        p.moveTo(12f * u, 3f * u)
+                        p.lineTo(15f * u, 9f * u)
+                        p.lineTo(21f * u, 12f * u)
+                        p.lineTo(15f * u, 15f * u)
+                        p.lineTo(12f * u, 21f * u)
+                        p.lineTo(9f * u, 15f * u)
+                        p.lineTo(3f * u, 12f * u)
+                        p.lineTo(9f * u, 9f * u)
+                        p.close(); canvas.drawPath(p, fill)
                     }
                 }
             }
