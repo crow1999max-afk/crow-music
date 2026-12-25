@@ -181,8 +181,8 @@ object CrowDesign {
                     }
                 }
             }
-            override fun setAlpha(alpha: Int) {}
-            override fun setColorFilter(cf: android.graphics.ColorFilter?) {}
+            override fun setAlpha(alpha: Int) { paint.alpha = alpha }
+            override fun setColorFilter(cf: android.graphics.ColorFilter?) { paint.colorFilter = cf }
             override fun getOpacity(): Int = android.graphics.PixelFormat.TRANSLUCENT
         }
     }
